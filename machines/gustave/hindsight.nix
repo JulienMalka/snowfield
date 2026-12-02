@@ -105,7 +105,7 @@ in
       # to vLLM; `reasoning_effort` only trims it.
       HINDSIGHT_API_LLM_PROVIDER = "openai";
       HINDSIGHT_API_LLM_BASE_URL = "http://127.0.0.1:4000/v1";
-      HINDSIGHT_API_LLM_MODEL = "deepseek-v4-flash";
+      HINDSIGHT_API_LLM_MODEL = "deepseek-v4.1-flash";
       HINDSIGHT_API_LLM_EXTRA_BODY = builtins.toJSON { chat_template_kwargs.thinking = false; };
       # Retains and consolidations share the cluster with Jacques' own turns;
       # the default of 32 in flight would let a busy evening crowd those out.

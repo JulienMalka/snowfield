@@ -7,15 +7,17 @@
 let
   configFile = (pkgs.formats.yaml { }).generate "litellm-config.yaml" {
     model_list = [
-      # DeepSeek-V4-Flash-0731, tensor-parallel over inference01 + inference02
-      # (luj.vllm-cluster); the head serves the API. Costs are DeepSeek's
-      # off-peak list price, for accounting only.
+      # DeepSeek-V4.1-Flash-1017, TensorFold over inference01, 02 and 04; the
+      # head serves the API. Costs are DeepSeek's off-peak list price, for
+      # accounting only.
       {
-        model_name = "deepseek-v4-flash";
+        model_name = "deepseek-v4.1-flash";
         litellm_params = {
-          model = "openrouter/deepseek-v4-flash";
-          api_base = "http://100.100.45.44:8000/v1";
+          model = "openai/deepseek-v4.1-flash";
+          api_base = "http://100.100.45.44:8003/v1";
           api_key = "dummy";
+          reasoning_effort = "high";
+          allowed_openai_params = [ "reasoning_effort" ];
         };
         model_info = {
           input_cost_per_token = 1.23e-8;
